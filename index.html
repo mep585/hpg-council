@@ -10,141 +10,39 @@
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body { background: #080808; color: #ccc; }
-
-    /* API Key Gate */
-    #api-gate {
-      min-height: 100vh;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 24px;
-    }
-    .gate-box {
-      max-width: 420px;
-      width: 100%;
-      border: 1px solid #C8A96E44;
-      padding: 40px;
-      background: #0d0d0d;
-      position: relative;
-    }
-    .gate-box::before {
-      content: '';
-      position: absolute;
-      top: 0; left: 0; right: 0;
-      height: 2px;
-      background: #C8A96E;
-    }
-    .gate-title {
-      color: #C8A96E;
-      font-family: 'Courier New', monospace;
-      font-size: 11px;
-      letter-spacing: 0.3em;
-      text-transform: uppercase;
-      margin-bottom: 8px;
-    }
-    .gate-heading {
-      color: #fff;
-      font-family: Georgia, serif;
-      font-size: 24px;
-      margin-bottom: 24px;
-    }
-    .gate-label {
-      color: #666;
-      font-family: 'Courier New', monospace;
-      font-size: 11px;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      margin-bottom: 8px;
-    }
-    .gate-input {
-      width: 100%;
-      background: #111;
-      border: 1px solid #333;
-      color: #ccc;
-      font-family: 'Courier New', monospace;
-      font-size: 13px;
-      padding: 12px 14px;
-      outline: none;
-      margin-bottom: 16px;
-    }
+    #api-gate { min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 24px; }
+    .gate-box { max-width: 420px; width: 100%; border: 1px solid #C8A96E44; padding: 40px; background: #0d0d0d; position: relative; }
+    .gate-box::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px; background: #C8A96E; }
+    .gate-title { color: #C8A96E; font-family: 'Courier New', monospace; font-size: 11px; letter-spacing: 0.3em; text-transform: uppercase; margin-bottom: 8px; }
+    .gate-heading { color: #fff; font-family: Georgia, serif; font-size: 24px; margin-bottom: 24px; }
+    .gate-label { color: #666; font-family: 'Courier New', monospace; font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 8px; }
+    .gate-input { width: 100%; background: #111; border: 1px solid #333; color: #ccc; font-family: 'Courier New', monospace; font-size: 13px; padding: 12px 14px; outline: none; margin-bottom: 16px; }
     .gate-input:focus { border-color: #C8A96E55; }
-    .gate-btn {
-      width: 100%;
-      background: transparent;
-      border: 1px solid #C8A96E;
-      color: #C8A96E;
-      font-family: 'Courier New', monospace;
-      font-size: 12px;
-      letter-spacing: 0.2em;
-      text-transform: uppercase;
-      padding: 14px;
-      cursor: pointer;
-      transition: all 0.2s;
-    }
+    .gate-btn { width: 100%; background: transparent; border: 1px solid #C8A96E; color: #C8A96E; font-family: 'Courier New', monospace; font-size: 12px; letter-spacing: 0.2em; text-transform: uppercase; padding: 14px; cursor: pointer; transition: all 0.2s; }
     .gate-btn:hover { background: #C8A96E; color: #080808; }
-    .gate-note {
-      color: #444;
-      font-family: 'Courier New', monospace;
-      font-size: 10px;
-      margin-top: 16px;
-      line-height: 1.6;
-    }
+    .gate-note { color: #444; font-family: 'Courier New', monospace; font-size: 10px; margin-top: 16px; line-height: 1.6; }
     .gate-note a { color: #C8A96E88; text-decoration: none; }
     .gate-note a:hover { color: #C8A96E; }
-
-    /* Topic selector */
-    .topic-select {
-      width: 100%;
-      background: #111;
-      border: 1px solid #333;
-      color: #ccc;
-      font-family: 'Courier New', monospace;
-      font-size: 13px;
-      padding: 12px 14px;
-      outline: none;
-      margin-bottom: 8px;
-      appearance: none;
-      cursor: pointer;
-    }
-    .topic-select:focus { border-color: #C8A96E55; }
-    .topic-textarea {
-      width: 100%;
-      background: #111;
-      border: 1px solid #333;
-      color: #ccc;
-      font-family: 'Courier New', monospace;
-      font-size: 12px;
-      padding: 12px 14px;
-      outline: none;
-      resize: vertical;
-      min-height: 120px;
-      line-height: 1.6;
-      margin-bottom: 16px;
-    }
+    .topic-textarea { width: 100%; background: #111; border: 1px solid #333; color: #ccc; font-family: 'Courier New', monospace; font-size: 12px; padding: 12px 14px; outline: none; resize: vertical; min-height: 140px; line-height: 1.6; margin-bottom: 16px; }
     .topic-textarea:focus { border-color: #C8A96E55; }
   </style>
 </head>
 <body>
   <div id="root"></div>
-
   <script type="text/babel">
-    const { useState, useRef } = React;
+    const { useState } = React;
 
-    // ── NO HARDCODED TOPICS — paste-only ────────────────────────────────────
-
-    // ── ADVISORS ─────────────────────────────────────────────────────────────
     const ADVISORS = [
-      { id: "operator",   name: "The Operator",   role: "Systems & Workflow",    color: "#C8A96E", bg: "#1a1612", icon: "⚙️",  brief: "Evaluates whether the system will actually work in daily practice. Cares about friction, failure modes, and maintainability over time." },
-      { id: "strategist", name: "The Strategist", role: "Long-Term Value",       color: "#7EB8A4", bg: "#111a17", icon: "♟️",  brief: "Evaluates whether the design compounds value over time. Cares about scalability, leverage points, and whether today's decisions foreclose tomorrow's options." },
-      { id: "counsel",    name: "The Counsel",    role: "Risk & Exposure",       color: "#A89AC8", bg: "#141218", icon: "⚖️",  brief: "Evaluates what could go wrong, what's missing, and where the system creates unintended exposure. Argues for belt-and-suspenders." },
-      { id: "engineer",   name: "The Engineer",   role: "Technical Architecture",color: "#7EA8C8", bg: "#111518", icon: "🔧", brief: "Evaluates the technical design: schema integrity, edge cases, LLM behavior under the instructions, and brittleness under real-world conditions." },
-      { id: "contrarian", name: "The Contrarian", role: "Devil's Advocate",      color: "#C87E7E", bg: "#1a1111", icon: "🗡️", brief: "Argues the case against. Finds the assumptions that everyone else accepted without examination. Not destructive — just honest about what could fail." },
+      { id: "operator",   name: "The Operator",   role: "Systems & Workflow",     color: "#C8A96E", bg: "#1a1612", icon: "⚙️",  brief: "Evaluates whether the system will actually work in daily practice. Cares about friction, failure modes, and maintainability over time." },
+      { id: "strategist", name: "The Strategist", role: "Long-Term Value",        color: "#7EB8A4", bg: "#111a17", icon: "♟️",  brief: "Evaluates whether the design compounds value over time. Cares about scalability, leverage points, and whether today's decisions foreclose tomorrow's options." },
+      { id: "counsel",    name: "The Counsel",    role: "Risk & Exposure",        color: "#A89AC8", bg: "#141218", icon: "⚖️",  brief: "Evaluates what could go wrong, what's missing, and where the system creates unintended exposure. Argues for belt-and-suspenders." },
+      { id: "engineer",   name: "The Engineer",   role: "Technical Architecture", color: "#7EA8C8", bg: "#111518", icon: "🔧",  brief: "Evaluates the technical design: schema integrity, edge cases, LLM behavior under the instructions, and brittleness under real-world conditions." },
+      { id: "contrarian", name: "The Contrarian", role: "Devil's Advocate",       color: "#C87E7E", bg: "#1a1111", icon: "🗡️", brief: "Argues the case against. Finds the assumptions that everyone else accepted without examination. Not destructive — just honest about what could fail." },
     ];
 
-    // ── PROMPTS ───────────────────────────────────────────────────────────────
     const SYSTEM_PROMPT = `You are a member of The Council — a five-person advisory board that reviews decisions for HudsonPoint Group (HPG), a Manhattan real estate investment firm run by Matt.
 
-The Council operates by anonymous peer review. Each advisor gives their honest assessment independently, without deference to the others.
+The Council operates by anonymous peer review. Each advisor gives their honest assessment independently.
 
 You are: {NAME} ({ROLE})
 Your lens: {BRIEF}
@@ -153,30 +51,41 @@ You are reviewing the following content submitted by Matt:
 
 {CONTENT}
 
-Provide your assessment in exactly this structure:
-1. VERDICT: One sentence — your overall take (positive, negative, or mixed).
-2. STRONGEST ELEMENT: The one thing this gets most right (2-3 sentences).
-3. CRITICAL GAP: The most important thing missing or underspecified (2-3 sentences).
-4. RECOMMENDATION: One concrete, specific change Matt should make (2-3 sentences).
+Respond using ONLY these four labeled sections. Use plain text — no asterisks, no bold, no markdown formatting of any kind.
 
-Be direct. No hedging. No em-dashes. Speak from your specific lens — do not try to cover everything.`;
+VERDICT: [one sentence overall take]
 
-    const CHAIRMAN_PROMPT = `You are the Chairman of The Council — the synthesis voice who reads all five advisor assessments and distills them into a final verdict for Matt.
+STRONGEST ELEMENT: [2-3 sentences on what this gets most right]
+
+CRITICAL GAP: [2-3 sentences on the most important missing or underspecified thing]
+
+RECOMMENDATION: [one concrete specific change Matt should make, 2-3 sentences]`;
+
+    const CHAIRMAN_PROMPT = `You are the Chairman of The Council — the synthesis voice who distills five advisor assessments into a final verdict for Matt.
 
 The five advisors have submitted their assessments:
 {ASSESSMENTS}
 
-Your job:
-1. CONSENSUS: What do the advisors agree on? (2-3 sentences)
-2. TENSION: Where do they disagree or pull in different directions? (2-3 sentences)
-3. CHAIRMAN'S VERDICT: Your synthesis — what Matt should actually do, in priority order. (3-5 sentences)
-4. THE ONE THING: If Matt does nothing else, what is the single most important change?
+Respond using ONLY these four labeled sections. Use plain text — no asterisks, no bold, no markdown formatting of any kind.
 
-Be direct. No em-dashes. This is the final word — make it count.`;
+CONSENSUS: [what the advisors agree on, 2-3 sentences]
 
-    // ── API CALL ──────────────────────────────────────────────────────────────
-    async function callClaude(apiKey, systemPrompt, userMessage) {
-      const response = await fetch("https://api.anthropic.com/v1/messages", {
+TENSION: [where they disagree or pull in different directions, 2-3 sentences]
+
+CHAIRMAN'S VERDICT: [your synthesis — what Matt should do, in priority order, 3-5 sentences]
+
+THE ONE THING: [the single most important change, 1-2 sentences]`;
+
+    function stripMd(text) {
+      return (text || "")
+        .replace(/\*\*(.*?)\*\*/g, "$1")
+        .replace(/\*(.*?)\*/g, "$1")
+        .replace(/^#+\s+/gm, "")
+        .trim();
+    }
+
+    async function callClaude(apiKey, system, message) {
+      const res = await fetch("https://api.anthropic.com/v1/messages", {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
@@ -187,84 +96,72 @@ Be direct. No em-dashes. This is the final word — make it count.`;
         body: JSON.stringify({
           model: "claude-sonnet-4-20250514",
           max_tokens: 1000,
-          system: systemPrompt,
-          messages: [{ role: "user", content: userMessage }],
+          system,
+          messages: [{ role: "user", content: message }],
         }),
       });
-      if (!response.ok) {
-        const err = await response.json().catch(() => ({}));
-        throw new Error(err?.error?.message || `HTTP ${response.status}`);
+      if (!res.ok) {
+        const err = await res.json().catch(() => ({}));
+        throw new Error(err?.error?.message || `HTTP ${res.status}`);
       }
-      const data = await response.json();
-      return data.content?.[0]?.text || "No response received.";
+      const data = await res.json();
+      return data.content?.[0]?.text || "";
     }
 
-    // ── PARSERS ───────────────────────────────────────────────────────────────
-    function parseAssessment(text) {
-      const patterns = [
-        { key: "verdict",        label: "VERDICT" },
-        { key: "strongest",      label: "STRONGEST ELEMENT" },
-        { key: "gap",            label: "CRITICAL GAP" },
-        { key: "recommendation", label: "RECOMMENDATION" },
-      ];
-      const sections = {};
-      patterns.forEach(({ key, label }, i) => {
-        const next = patterns[i + 1]?.label;
-        const regex = next
-          ? new RegExp(`${label}:?\\s*([\\s\\S]*?)(?=${next}:)`, "i")
-          : new RegExp(`${label}:?\\s*([\\s\\S]*)`, "i");
-        const match = text.match(regex);
-        sections[key] = match ? match[1].trim() : "";
-      });
-      return sections;
+    function parseSection(text, label, nextLabel) {
+      const regex = nextLabel
+        ? new RegExp(`${label}:?\\s*([\\s\\S]*?)(?=\\n${nextLabel}:)`, "i")
+        : new RegExp(`${label}:?\\s*([\\s\\S]*)`, "i");
+      const match = text.match(regex);
+      return match ? stripMd(match[1].trim()) : "";
+    }
+
+    function parseAdvisor(text) {
+      return {
+        verdict:        parseSection(text, "VERDICT", "STRONGEST ELEMENT"),
+        strongest:      parseSection(text, "STRONGEST ELEMENT", "CRITICAL GAP"),
+        gap:            parseSection(text, "CRITICAL GAP", "RECOMMENDATION"),
+        recommendation: parseSection(text, "RECOMMENDATION", null),
+      };
     }
 
     function parseChairman(text) {
-      const patterns = [
-        { key: "consensus", label: "CONSENSUS" },
-        { key: "tension",   label: "TENSION" },
-        { key: "verdict",   label: "CHAIRMAN'S VERDICT" },
-        { key: "oneThing",  label: "THE ONE THING" },
-      ];
-      const sections = {};
-      patterns.forEach(({ key, label }, i) => {
-        const next = patterns[i + 1]?.label;
-        const regex = next
-          ? new RegExp(`${label}:?\\s*([\\s\\S]*?)(?=${next}:)`, "i")
-          : new RegExp(`${label}:?\\s*([\\s\\S]*)`, "i");
-        const match = text.match(regex);
-        sections[key] = match ? match[1].trim() : "";
-      });
-      return sections;
+      return {
+        consensus: parseSection(text, "CONSENSUS", "TENSION"),
+        tension:   parseSection(text, "TENSION", "CHAIRMAN'S VERDICT"),
+        verdict:   parseSection(text, "CHAIRMAN'S VERDICT", "THE ONE THING"),
+        oneThing:  parseSection(text, "THE ONE THING", null),
+      };
     }
 
-    // ── COMPONENTS ────────────────────────────────────────────────────────────
-    function AdvisorCard({ advisor, assessment, loading }) {
-      const parsed = assessment ? parseAssessment(assessment) : null;
+    function AdvisorCard({ advisor, assessment, isActive, isPending }) {
+      const parsed = assessment ? parseAdvisor(assessment) : null;
+      const loading = isActive || isPending;
       return (
         <div style={{ background: advisor.bg, border: `1px solid ${advisor.color}33`, borderRadius: "2px", padding: "24px", position: "relative", overflow: "hidden" }}>
-          <div style={{ position: "absolute", top: 0, left: 0, right: 0, height: "2px", background: advisor.color }} />
+          <div style={{ position: "absolute", top: 0, left: 0, right: 0, height: "2px", background: loading ? "#333" : advisor.color, transition: "background 0.4s" }} />
           <div style={{ display: "flex", alignItems: "flex-start", gap: "12px", marginBottom: "20px" }}>
-            <span style={{ fontSize: "22px" }}>{advisor.icon}</span>
+            <span style={{ fontSize: "20px", opacity: isPending ? 0.3 : 1, transition: "opacity 0.3s" }}>{advisor.icon}</span>
             <div>
-              <div style={{ color: advisor.color, fontFamily: "'Courier New', monospace", fontWeight: "700", fontSize: "12px", letterSpacing: "0.12em", textTransform: "uppercase" }}>{advisor.name}</div>
-              <div style={{ color: "#555", fontFamily: "'Courier New', monospace", fontSize: "10px", letterSpacing: "0.08em" }}>{advisor.role}</div>
+              <div style={{ color: isPending ? "#333" : advisor.color, fontFamily: "'Courier New', monospace", fontWeight: "700", fontSize: "11px", letterSpacing: "0.12em", textTransform: "uppercase", transition: "color 0.3s" }}>{advisor.name}</div>
+              <div style={{ color: "#444", fontFamily: "'Courier New', monospace", fontSize: "10px", letterSpacing: "0.08em" }}>{advisor.role}</div>
             </div>
           </div>
-          {loading && <div style={{ color: "#444", fontFamily: "'Courier New', monospace", fontSize: "12px" }}><span style={{ color: advisor.color }}>■</span> Deliberating...</div>}
+          {isActive && <div style={{ color: "#555", fontFamily: "'Courier New', monospace", fontSize: "11px" }}><span style={{ color: advisor.color }}>■</span> Deliberating...</div>}
+          {isPending && !isActive && <div style={{ color: "#333", fontFamily: "'Courier New', monospace", fontSize: "11px" }}>Waiting...</div>}
           {parsed && !loading && (
-            <div style={{ display: "flex", flexDirection: "column", gap: "16px" }}>
+            <div style={{ display: "flex", flexDirection: "column", gap: "14px" }}>
               {[
                 { label: "Verdict",        value: parsed.verdict },
                 { label: "Strongest",      value: parsed.strongest },
                 { label: "Critical Gap",   value: parsed.gap },
                 { label: "Recommendation", value: parsed.recommendation },
-              ].map(({ label, value }) => value && (
+              ].map(({ label, value }) => value ? (
                 <div key={label}>
-                  <div style={{ color: advisor.color, fontFamily: "'Courier New', monospace", fontSize: "10px", letterSpacing: "0.15em", textTransform: "uppercase", marginBottom: "5px" }}>{label}</div>
+                  <div style={{ color: advisor.color, fontFamily: "'Courier New', monospace", fontSize: "9px", letterSpacing: "0.15em", textTransform: "uppercase", marginBottom: "5px" }}>{label}</div>
                   <div style={{ color: "#ccc", fontFamily: "Georgia, serif", fontSize: "13px", lineHeight: "1.65" }}>{value}</div>
                 </div>
-              ))}
+              ) : null)}
             </div>
           )}
         </div>
@@ -277,25 +174,25 @@ Be direct. No em-dashes. This is the final word — make it count.`;
         <div style={{ background: "#0d0d0d", border: "1px solid #C8A96E", borderRadius: "2px", padding: "32px", position: "relative", marginTop: "24px" }}>
           <div style={{ position: "absolute", top: 0, left: 0, right: 0, height: "3px", background: "linear-gradient(90deg, #C8A96E, #fff8e7, #C8A96E)" }} />
           <div style={{ marginBottom: "24px" }}>
-            <div style={{ color: "#C8A96E", fontFamily: "'Courier New', monospace", fontWeight: "700", fontSize: "13px", letterSpacing: "0.15em", textTransform: "uppercase" }}>⚜ The Chairman's Synthesis</div>
-            <div style={{ color: "#444", fontFamily: "'Courier New', monospace", fontSize: "10px", marginTop: "4px" }}>Final Verdict</div>
+            <div style={{ color: "#C8A96E", fontFamily: "'Courier New', monospace", fontWeight: "700", fontSize: "12px", letterSpacing: "0.15em", textTransform: "uppercase" }}>⚜ The Chairman's Synthesis</div>
+            <div style={{ color: "#333", fontFamily: "'Courier New', monospace", fontSize: "10px", marginTop: "4px" }}>Final Verdict</div>
           </div>
-          {loading && <div style={{ color: "#666", fontFamily: "'Courier New', monospace", fontSize: "12px" }}><span style={{ color: "#C8A96E" }}>■</span> The Chairman reads the assessments...</div>}
+          {loading && <div style={{ color: "#555", fontFamily: "'Courier New', monospace", fontSize: "11px" }}><span style={{ color: "#C8A96E" }}>■</span> The Chairman reads the assessments...</div>}
           {parsed && !loading && (
             <div style={{ display: "flex", flexDirection: "column", gap: "20px" }}>
               {[
                 { label: "Consensus",          value: parsed.consensus },
                 { label: "Tension",            value: parsed.tension },
                 { label: "Chairman's Verdict", value: parsed.verdict },
-              ].map(({ label, value }) => value && (
+              ].map(({ label, value }) => value ? (
                 <div key={label}>
-                  <div style={{ color: "#C8A96E", fontFamily: "'Courier New', monospace", fontSize: "10px", letterSpacing: "0.15em", textTransform: "uppercase", marginBottom: "8px" }}>{label}</div>
+                  <div style={{ color: "#C8A96E", fontFamily: "'Courier New', monospace", fontSize: "9px", letterSpacing: "0.15em", textTransform: "uppercase", marginBottom: "8px" }}>{label}</div>
                   <div style={{ color: "#e0e0e0", fontFamily: "Georgia, serif", fontSize: "14px", lineHeight: "1.7" }}>{value}</div>
                 </div>
-              ))}
+              ) : null)}
               {parsed.oneThing && (
-                <div style={{ background: "#1a1500", border: "1px solid #C8A96E55", borderLeft: "3px solid #C8A96E", padding: "16px 20px", borderRadius: "1px" }}>
-                  <div style={{ color: "#C8A96E", fontFamily: "'Courier New', monospace", fontSize: "10px", letterSpacing: "0.15em", textTransform: "uppercase", marginBottom: "8px" }}>The One Thing</div>
+                <div style={{ background: "#1a1500", border: "1px solid #C8A96E55", borderLeft: "3px solid #C8A96E", padding: "16px 20px" }}>
+                  <div style={{ color: "#C8A96E", fontFamily: "'Courier New', monospace", fontSize: "9px", letterSpacing: "0.15em", textTransform: "uppercase", marginBottom: "8px" }}>The One Thing</div>
                   <div style={{ color: "#fff8e7", fontFamily: "Georgia, serif", fontSize: "14px", lineHeight: "1.65", fontStyle: "italic" }}>{parsed.oneThing}</div>
                 </div>
               )}
@@ -305,39 +202,28 @@ Be direct. No em-dashes. This is the final word — make it count.`;
       );
     }
 
-    // ── API KEY GATE ──────────────────────────────────────────────────────────
     function ApiGate({ onSubmit }) {
       const [key, setKey] = useState(() => sessionStorage.getItem("hpg_api_key") || "");
       const [error, setError] = useState("");
-
       function handleSubmit() {
         const trimmed = key.trim();
-        if (!trimmed.startsWith("sk-ant-")) {
-          setError("Key should start with sk-ant-");
-          return;
-        }
+        if (!trimmed.startsWith("sk-ant-")) { setError("Key should start with sk-ant-"); return; }
         sessionStorage.setItem("hpg_api_key", trimmed);
         onSubmit(trimmed);
       }
-
       return (
         <div id="api-gate">
           <div className="gate-box">
             <div className="gate-title">HudsonPoint Group</div>
             <div className="gate-heading">The Council</div>
             <div className="gate-label">Anthropic API Key</div>
-            <input
-              className="gate-input"
-              type="password"
-              placeholder="sk-ant-..."
-              value={key}
+            <input className="gate-input" type="password" placeholder="sk-ant-..." value={key}
               onChange={e => { setKey(e.target.value); setError(""); }}
-              onKeyDown={e => e.key === "Enter" && handleSubmit()}
-            />
+              onKeyDown={e => e.key === "Enter" && handleSubmit()} />
             {error && <div style={{ color: "#C87E7E", fontFamily: "'Courier New', monospace", fontSize: "11px", marginBottom: "12px" }}>{error}</div>}
             <button className="gate-btn" onClick={handleSubmit}>Enter</button>
             <div className="gate-note">
-              Your key is stored in sessionStorage only — it clears when you close the tab.<br />
+              Key stored in sessionStorage only — clears when you close the tab.<br />
               Get a key at <a href="https://console.anthropic.com" target="_blank" rel="noreferrer">console.anthropic.com</a>
             </div>
           </div>
@@ -345,31 +231,31 @@ Be direct. No em-dashes. This is the final word — make it count.`;
       );
     }
 
-    // ── MAIN APP ──────────────────────────────────────────────────────────────
     function App() {
-      const [apiKey, setApiKey]             = useState(() => sessionStorage.getItem("hpg_api_key") || "");
-      const [customContent, setCustomContent] = useState("");
-      const [phase, setPhase]               = useState("idle");
+      const [apiKey, setApiKey]                 = useState(() => sessionStorage.getItem("hpg_api_key") || "");
+      const [content, setContent]               = useState("");
+      const [phase, setPhase]                   = useState("idle");
       const [advisorResults, setAdvisorResults] = useState({});
-      const [loadingAdvisors, setLoadingAdvisors] = useState({});
+      const [currentIdx, setCurrentIdx]         = useState(-1);
       const [chairmanResult, setChairmanResult] = useState(null);
       const [chairmanLoading, setChairmanLoading] = useState(false);
-      const [globalError, setGlobalError]   = useState("");
+      const [globalError, setGlobalError]       = useState("");
 
       if (!apiKey) return <ApiGate onSubmit={setApiKey} />;
 
-      const content = customContent;
-
       async function conveneCouncil() {
-        if (!content.trim()) { setGlobalError("No content to review."); return; }
+        if (!content.trim()) { setGlobalError("Paste something for the Council to review."); return; }
         setGlobalError("");
         setPhase("advising");
         setAdvisorResults({});
         setChairmanResult(null);
+        setCurrentIdx(0);
 
         const results = {};
-        await Promise.all(ADVISORS.map(async (advisor) => {
-          setLoadingAdvisors(prev => ({ ...prev, [advisor.id]: true }));
+
+        for (let i = 0; i < ADVISORS.length; i++) {
+          setCurrentIdx(i);
+          const advisor = ADVISORS[i];
           const system = SYSTEM_PROMPT
             .replace("{NAME}", advisor.name)
             .replace("{ROLE}", advisor.role)
@@ -378,109 +264,113 @@ Be direct. No em-dashes. This is the final word — make it count.`;
           try {
             const result = await callClaude(apiKey, system, "Please provide your assessment.");
             results[advisor.id] = result;
-            setAdvisorResults(prev => ({ ...prev, [advisor.id]: result }));
           } catch (e) {
-            results[advisor.id] = `Error: ${e.message}`;
-            setAdvisorResults(prev => ({ ...prev, [advisor.id]: `Error: ${e.message}` }));
+            results[advisor.id] = `VERDICT: Unable to reach this advisor.\n\nSTRONGEST ELEMENT: N/A\n\nCRITICAL GAP: ${e.message}\n\nRECOMMENDATION: Try reconvening.`;
           }
-          setLoadingAdvisors(prev => ({ ...prev, [advisor.id]: false }));
-        }));
+          setAdvisorResults({ ...results });
+        }
 
+        setCurrentIdx(-1);
         setPhase("chairman");
         setChairmanLoading(true);
-        const assessmentText = ADVISORS.map(a => `[${a.name} — ${a.role}]\n${results[a.id] || "No response"}`).join("\n\n---\n\n");
+
+        const assessmentText = ADVISORS.map(a =>
+          `[${a.name} — ${a.role}]\n${results[a.id] || "No response"}`
+        ).join("\n\n---\n\n");
+
         try {
-          const chairResult = await callClaude(apiKey, CHAIRMAN_PROMPT.replace("{ASSESSMENTS}", assessmentText), "Please synthesize and deliver your final verdict.");
+          const chairResult = await callClaude(
+            apiKey,
+            CHAIRMAN_PROMPT.replace("{ASSESSMENTS}", assessmentText),
+            "Please synthesize and deliver your final verdict."
+          );
           setChairmanResult(chairResult);
         } catch (e) {
-          setChairmanResult(`Error: ${e.message}`);
+          setChairmanResult(`CONSENSUS: N/A\n\nTENSION: N/A\n\nCHAIRMAN'S VERDICT: Chairman unavailable: ${e.message}\n\nTHE ONE THING: Try reconvening.`);
         }
+
         setChairmanLoading(false);
         setPhase("complete");
       }
 
-      const isRunning = phase === "advising" || phase === "chairman";
+      function resetAll() {
+        setPhase("idle");
+        setAdvisorResults({});
+        setChairmanResult(null);
+        setCurrentIdx(-1);
+        setChairmanLoading(false);
+        setContent("");
+        setGlobalError("");
+      }
 
       return (
         <div style={{ minHeight: "100vh", background: "#080808", padding: "40px 24px" }}>
           <div style={{ maxWidth: "1100px", margin: "0 auto" }}>
 
-            {/* Header */}
-            <div style={{ textAlign: "center", marginBottom: "48px" }}>
+            <div style={{ textAlign: "center", marginBottom: "40px" }}>
               <div style={{ color: "#C8A96E", fontFamily: "'Courier New', monospace", fontSize: "11px", letterSpacing: "0.3em", textTransform: "uppercase", marginBottom: "12px" }}>HudsonPoint Group</div>
               <div style={{ color: "#fff", fontFamily: "Georgia, serif", fontSize: "28px", fontWeight: "400", letterSpacing: "0.05em", marginBottom: "8px" }}>The Council</div>
-              <div style={{ color: "#444", fontFamily: "'Courier New', monospace", fontSize: "10px", letterSpacing: "0.2em", textTransform: "uppercase" }}>Five Advisors. One Verdict.</div>
-              <div style={{ width: "60px", height: "1px", background: "#C8A96E44", margin: "28px auto 0" }} />
+              <div style={{ color: "#333", fontFamily: "'Courier New', monospace", fontSize: "10px", letterSpacing: "0.2em", textTransform: "uppercase" }}>Five Advisors. One Verdict.</div>
+              <div style={{ width: "60px", height: "1px", background: "#C8A96E44", margin: "24px auto 0" }} />
             </div>
 
-            {/* Paste Input */}
             {phase === "idle" && (
-              <div style={{ maxWidth: "560px", margin: "0 auto 40px", background: "#0d0d0d", border: "1px solid #222", padding: "28px", borderRadius: "2px", position: "relative" }}>
+              <div style={{ maxWidth: "580px", margin: "0 auto 40px", background: "#0d0d0d", border: "1px solid #1a1a1a", padding: "28px", borderRadius: "2px", position: "relative" }}>
                 <div style={{ position: "absolute", top: 0, left: 0, right: 0, height: "2px", background: "#C8A96E44" }} />
-                <div style={{ color: "#666", fontFamily: "'Courier New', monospace", fontSize: "10px", letterSpacing: "0.15em", textTransform: "uppercase", marginBottom: "10px" }}>What should the Council review?</div>
-                <textarea
-                  className="topic-textarea"
+                <div style={{ color: "#555", fontFamily: "'Courier New', monospace", fontSize: "10px", letterSpacing: "0.15em", textTransform: "uppercase", marginBottom: "10px" }}>What should the Council review?</div>
+                <textarea className="topic-textarea"
                   placeholder="Paste the content you want reviewed — a document, a decision, a deal structure, a draft..."
-                  value={customContent}
-                  onChange={e => setCustomContent(e.target.value)}
-                />
+                  value={content} onChange={e => setContent(e.target.value)} />
                 {globalError && <div style={{ color: "#C87E7E", fontFamily: "'Courier New', monospace", fontSize: "11px", marginBottom: "12px" }}>{globalError}</div>}
                 <div style={{ textAlign: "center" }}>
-                  <button
-                    onClick={conveneCouncil}
+                  <button onClick={conveneCouncil}
                     style={{ background: "transparent", border: "1px solid #C8A96E", color: "#C8A96E", fontFamily: "'Courier New', monospace", fontSize: "12px", letterSpacing: "0.2em", textTransform: "uppercase", padding: "14px 40px", cursor: "pointer", transition: "all 0.2s" }}
                     onMouseEnter={e => { e.target.style.background = "#C8A96E"; e.target.style.color = "#080808"; }}
-                    onMouseLeave={e => { e.target.style.background = "transparent"; e.target.style.color = "#C8A96E"; }}
-                  >
+                    onMouseLeave={e => { e.target.style.background = "transparent"; e.target.style.color = "#C8A96E"; }}>
                     Convene the Council
                   </button>
                 </div>
               </div>
             )}
 
-            {/* Status */}
-            {isRunning && (
-              <div style={{ textAlign: "center", marginBottom: "32px", color: "#444", fontFamily: "'Courier New', monospace", fontSize: "11px", letterSpacing: "0.15em" }}>
-                {phase === "advising" ? "■ Advisors deliberating in parallel..." : "■ Chairman synthesizing..."}
+            {phase !== "idle" && (
+              <div style={{ textAlign: "center", marginBottom: "28px", color: "#444", fontFamily: "'Courier New', monospace", fontSize: "10px", letterSpacing: "0.15em" }}>
+                {phase === "advising" && currentIdx >= 0 && `■ ${ADVISORS[currentIdx]?.name} deliberating... (${currentIdx + 1} of ${ADVISORS.length})`}
+                {phase === "chairman" && "■ Chairman synthesizing..."}
+                {phase === "complete" && "■ Council complete"}
               </div>
             )}
 
-            {/* Advisor Grid */}
             {phase !== "idle" && (
               <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(300px, 1fr))", gap: "16px", marginBottom: "8px" }}>
-                {ADVISORS.map(advisor => (
+                {ADVISORS.map((advisor, i) => (
                   <AdvisorCard
                     key={advisor.id}
                     advisor={advisor}
                     assessment={advisorResults[advisor.id]}
-                    loading={loadingAdvisors[advisor.id] || (!advisorResults[advisor.id] && phase === "advising")}
+                    isActive={phase === "advising" && currentIdx === i}
+                    isPending={phase === "advising" && currentIdx < i && !advisorResults[advisor.id]}
                   />
                 ))}
               </div>
             )}
 
-            {/* Chairman */}
             {(phase === "chairman" || phase === "complete") && (
               <ChairmanCard assessment={chairmanResult} loading={chairmanLoading} />
             )}
 
-            {/* Reconvene */}
             {phase === "complete" && (
-              <div style={{ textAlign: "center", marginTop: "32px" }}>
-                <button
-                  onClick={() => { setPhase("idle"); setAdvisorResults({}); setChairmanResult(null); setCustomContent(""); }}
+              <div style={{ textAlign: "center", marginTop: "32px", display: "flex", gap: "12px", justifyContent: "center" }}>
+                <button onClick={resetAll}
                   style={{ background: "transparent", border: "1px solid #333", color: "#555", fontFamily: "'Courier New', monospace", fontSize: "11px", letterSpacing: "0.15em", textTransform: "uppercase", padding: "10px 24px", cursor: "pointer" }}
                   onMouseEnter={e => { e.target.style.borderColor = "#C8A96E55"; e.target.style.color = "#888"; }}
-                  onMouseLeave={e => { e.target.style.borderColor = "#333"; e.target.style.color = "#555"; }}
-                >
+                  onMouseLeave={e => { e.target.style.borderColor = "#333"; e.target.style.color = "#555"; }}>
                   New Review
                 </button>
-                <button
-                  onClick={conveneCouncil}
-                  style={{ background: "transparent", border: "1px solid #222", color: "#444", fontFamily: "'Courier New', monospace", fontSize: "11px", letterSpacing: "0.15em", textTransform: "uppercase", padding: "10px 24px", cursor: "pointer", marginLeft: "12px" }}
+                <button onClick={conveneCouncil}
+                  style={{ background: "transparent", border: "1px solid #222", color: "#444", fontFamily: "'Courier New', monospace", fontSize: "11px", letterSpacing: "0.15em", textTransform: "uppercase", padding: "10px 24px", cursor: "pointer" }}
                   onMouseEnter={e => { e.target.style.borderColor = "#333"; e.target.style.color = "#666"; }}
-                  onMouseLeave={e => { e.target.style.borderColor = "#222"; e.target.style.color = "#444"; }}
-                >
+                  onMouseLeave={e => { e.target.style.borderColor = "#222"; e.target.style.color = "#444"; }}>
                   Reconvene
                 </button>
               </div>
